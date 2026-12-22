@@ -140,6 +140,8 @@ if (Get-Command pi -ErrorAction SilentlyContinue) {
 # which doesn't load this profile, so cc/co are missing). That line would break the
 # shared config on macOS, so on Windows the file is GENERATED from the repo copy:
 # edit home\.config\herdr\config.toml, then re-run this script.
+# default_shell uses the bare 'pwsh.exe' (resolved via PATH) rather than Get-Command's full
+# path: the Store install path embeds the version and vanishes on every PowerShell update.
 $herdrCfg = "$env:APPDATA\herdr\config.toml"
 New-Item -ItemType Directory -Force (Split-Path $herdrCfg) | Out-Null
 $old = Get-Item $herdrCfg -Force -ErrorAction SilentlyContinue
@@ -147,7 +149,7 @@ if ($old -and $old.LinkType) { Remove-Item $herdrCfg -Force }   # replace earlie
 $toml = (Get-Content "$H\.config\herdr\config.toml" -Raw).TrimEnd()
 $pwshExe = (Get-Command pwsh -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 if ($pwshExe) {
-  $toml += "`r`n`r`n# added by bootstrap-windows.ps1 - edit the repo copy and re-run the script`r`n[terminal]`r`ndefault_shell = '$pwshExe'"
+  $toml += "`r`n`r`n# added by bootstrap-windows.ps1 - edit the repo copy and re-run the script`r`n[terminal]`r`ndefault_shell = 'pwsh.exe'"
 }
 [IO.File]::WriteAllText($herdrCfg, $toml + "`r`n", (New-Object Text.UTF8Encoding $false))
 Write-Host "  $herdrCfg (generated, default_shell = $pwshExe)"
