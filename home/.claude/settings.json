@@ -5,5 +5,5 @@
   },
   "theme": "dark-ansi",
   "skipDangerousModePermissionPrompt": true,
-  "hooks": {"SessionStart":[{"matcher":"^(startup|resume|clear|compact|fork)$","hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\hshahid\\.claude\\hooks\\herdr-agent-state.ps1\" session","timeout":10}]}]}
+  "hooks": {"SessionStart":[{"matcher":"^(startup|resume|clear|compact|fork)$","hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME/.claude/hooks/herdr-agent-state.ps1\" session","timeout":10}]}]}
 }
